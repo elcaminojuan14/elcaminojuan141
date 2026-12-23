@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>El Camino - Juan 14:6</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0f22;--text:#d8c8c0;--card:#131a35;--green:#0a725a;--size:19px}
+body{font-family:'Archivo',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;font-size:var(--size)}
+body.light{--bg:#fdfbf7;--text:#222;--card:#fff}
+body.sepia{--bg:#f5e6c8;--text:#4a3b2a;--card:#fdf0d5}
+body.noche-blanco{--bg:#0a0f22;--text:#f5f5f5;--card:#131a35}
+header{background:#0a725a;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:20}
+header h1{font-size:22px;letter-spacing:2px} header p{font-size:13px;opacity:.9}
+.menu-btn{font-size:28px;background:none;border:none;color:#fff;cursor:pointer;position:absolute;left:12px;top:10px}
+.set-btn{font-size:22px;background:none;border:none;color:#fff;cursor:pointer;position:absolute;right:12px;top:12px}
+#menuHamb{display:none;background:#084f3d;padding:10px;position:sticky;top:58px;z-index:19}
+#menuHamb.show{display:block}
+#menuHamb a{display:block;color:#fff;text-decoration:none;padding:10px;border-bottom:1px solid rgba(255,255,255,.2);font-size:16px}
+#panelAjustes{display:none;position:fixed;top:0;right:0;width:68%;max-width:280px;height:100%;background:#0a0f22;color:#d8c8c0;z-index:999;overflow-y:auto;padding:12px;box-shadow:-5px 0 20px rgba(0,0,0,.6);font-size:15px}
+#panelAjustes.show{display:block}
+#panelAjustes b{font-size:16px}
+#panelAjustes p{font-size:13px!important;margin:10px 0 4px!important;line-height:1.4}
+#fondoOscuro{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.5);z-index:998}
+#fondoOscuro.show{display:block}
+.vistaPrevia{background:#131a35;border:1px solid #2a3555;border-radius:12px;padding:8px;margin:10px 0;font-size:17px;line-height:1.6;text-align:center}
+.colores{display:flex;gap:10px;margin:10px 0;flex-wrap:wrap}
+.colorBtn{width:34px;height:34px;border-radius:10px;border:3px solid transparent;cursor:pointer}
+.colorBtn.active{border-color:#fff}
+.fila{display:flex;justify-content:space-between;align-items:center;margin:10px 0}
+.fila button{padding:8px 12px;border:1px solid #0a725a;background:var(--card);color:var(--text);border-radius:10px;font-size:15px;font-weight:800;cursor:pointer}
+nav{display:flex;gap:6px;overflow-x:auto;padding:10px;background:var(--card);border-bottom:1px solid #2a3555;position:sticky;top:58px;z-index:9}
+nav button{white-space:nowrap;border:1px solid #0a725a;background:var(--card);color:#0a725a;padding:8px 12px;border-radius:20px;cursor:pointer;font-weight:700}
+nav button.active{background:#0a725a;color:#fff}
+main{max-width:680px;margin:auto;padding:16px 14px 20px}
+.page{display:none}.page.active{display:block}
+.letrero{background:#0a725a;color:#fff;border-radius:12px;padding:18px;text-align:center;margin:10px 0 16px}
+.letrero b{font-size:24px;display:block;color:#fff}
+h2{color:var(--text);font-size:22px;margin:14px 0 8px}
+.vers{font-size:18px;font-weight:700;margin:12px 0;color:var(--text)}
+p{margin:10px 0;font-size:var(--size);color:var(--text)}
+.card{background:var(--card);border:1px solid #2a3555;border-radius:12px;padding:14px;margin:12px 0;color:var(--text)}
+.btn{display:block;text-align:center;background:#0a725a;color:#fff;padding:14px;border-radius:10px;text-decoration:none;font-weight:800;margin-top:16px}
+.chatbox{border:2px dashed #0a725a;border-radius:12px;padding:20px;text-align:center;background:var(--card);color:var(--text)}
+.mapa{background:#07382b;color:#fff;border-radius:12px;padding:16px;margin-top:28px}
+.mapa h3{font-size:18px;margin-bottom:10px;text-align:center}
+.mapa a{display:block;color:#fff;text-decoration:none;padding:10px 8px;border-bottom:1px solid rgba(255,255,255,.15);font-size:16px}
+.mapa a span{color:#a8e6a1;margin-right:6px}
+footer{text-align:center;padding:20px;font-size:13px;color:#888}
+.themeBtn{width:100%;padding:9px;border-radius:10px;font-weight:800;cursor:pointer;margin-bottom:6px;border:1px solid #2a3555;font-size:14px}
+.foto{width:100%;border-radius:12px;display:block;margin:12px 0}
+.tarjeta{display:block;text-decoration:none;background:var(--card);border:1px solid #2a3555;border-radius:12px;overflow:hidden;margin:14px 0;color:var(--text)}
+.tarjeta img{margin:0;border-radius:0}
+.tarjeta div{padding:14px;text-align:center}
+iframe{border:2px solid #0a725a;border-radius:12px;background:#fff;width:100%;height:600px}
+</style>
+</head>
+<body>
+<header>
+<button class="menu-btn" onclick="document.getElementById('menuHamb').classList.toggle('show')">☰</button>
+<h1>EL CAMINO</h1><p>Yo soy el camino, y la verdad, y la vida - Juan 14:6</p>
+<button class="set-btn" onclick="abrirAjustes()">⚙️</button>
+</header>
+<div id="menuHamb">
+<a href="#" onclick="go(1);document.getElementById('menuHamb').classList.remove('show');return false">🏠 01 - Inicio - El Camino</a>
+<a href="#" onclick="go(2);document.getElementById('menuHamb').classList.remove('show');return false">➤ 02 - No hay justo</a>
+<a href="#" onclick="go(3);document.getElementById('menuHamb').classList.remove('show');return false">➤ 03 - El amor de Dios</a>
+<a href="#" onclick="go(4);document.getElementById('menuHamb').classList.remove('show');return false">➤ 04 - Venir a Jesús</a>
+<a href="#" onclick="go(5);document.getElementById('menuHamb').classList.remove('show');return false">➤ 05 - Vete y no peques más</a>
+<a href="#" onclick="go(6);document.getElementById('menuHamb').classList.remove('show');return false">➤ 06 - Ninguna condenación</a>
+<a href="#" onclick="go(7);document.getElementById('menuHamb').classList.remove('show');return false">➤ 07 - Jesús la luz del mundo</a>
+<a href="#" onclick="go(8);document.getElementById('menuHamb').classList.remove('show');return false">➤ 08 - Cristo, nuestro abogado</a>
+<a href="#" onclick="go(9);document.getElementById('menuHamb').classList.remove('show');return false">➤ 09 - He aquí, Yo estoy a la puerta y llamo</a>
+<a href="#" onclick="go(10);document.getElementById('menuHamb').classList.remove('show');return false">💬 10 - Asistente El Camino</a>
+</div>
+<div id="fondoOscuro" onclick="cerrarAjustes()"></div>
+<div id="panelAjustes">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<b>⚙️ Ajustes</b>
+<button onclick="cerrarAjustes()" style="background:#fff;color:#000;border:none;padding:6px 12px;border-radius:20px;font-weight:800;cursor:pointer">✕</button>
+</div>
+<p>🎨 Color de letra - cambia según el fondo:</p>
+<div id="paletaColores" style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"></div>
+<div class="vistaPrevia" id="vistaPrevia">
+<b>San Juan 14:6</b>
+</div>
+<p>🌙 Theme - cada uno con sus propios colores:</p>
+<button class="themeBtn" onclick="setTheme('black')" style="background:#000;color:#fff">⬛ Black - Negro</button>
+<button class="themeBtn" onclick="setTheme('noche-rosado')" style="background:#0a0f22;color:#d8c8c0;border:2px solid #d8c8c0">🌙 Night theme - Noche Rosado ❤️</button>
+<button class="themeBtn" onclick="setTheme('gray')" style="background:#e8e8e8;color:#222">⬜ Gray - Gris</button>
+<button class="themeBtn" onclick="setTheme('sepia')" style="background:#f5e6c8;color:#4a3b2a">📜 Sepia - Amarillito</button>
+<button class="themeBtn" onclick="setTheme('light')" style="background:#fdf0f0;color:#222">☀️ Light theme - Clarito</button>
+<button class="themeBtn" onclick="setTheme('white')" style="background:#fff;color:#222;border:1px solid #ccc">⬜ White - Blanco</button>
+<div class="fila"><span>Tamaño de letra</span><span><button onclick="changeFont(-2)">A-</button> <button onclick="changeFont(2)">A+</button></span></div>
+<div class="fila"><span>Negrita</span><button onclick="toggleBold()">B / <b>B</b></button></div>
+<button onclick="resetColor()" style="width:100%;padding:10px;background:transparent;color:#d8c8c0;border:1px dashed #0a725a;border-radius:10px;margin-bottom:8px">↺ Volver al original - Noche Rosado</button>
+<button onclick="cerrarAjustes()" style="width:100%;padding:12px;background:#0a725a;color:#fff;border:none;border-radius:10px;font-weight:800">Cerrar</button>
+</div>
+<nav id="menu"></nav>
+<main>
+<div class="page active" id="p1">
+<div class="letrero"><b>EL CAMINO</b>San Juan 14:6</div>
+<h2>01 - Inicio - El Camino</h2>
+<p><b>Jesús le dijo:</b> Yo soy el camino, y la verdad, y la vida; nadie viene al Padre, sino por mí.</p>
+<p><b>San Juan 14:6</b></p>
+<p style="text-align:center;font-size:15px;opacity:.9">Tocá la foto o el texto para entrar a cada tema 👇</p>
+<a href="#" onclick="go(2);return false" class="tarjeta">
+<img src="foto1.jpg" alt="No hay justo" class="foto">
+<div><b>02 - No hay justo</b><br>La caída del hombre por el pecado, no hay justo ni aun uno.</div>
+</a>
+<a href="#" onclick="go(3);return false" class="tarjeta">
+<img src="foto2.jpg" alt="El amor de Dios" class="foto">
+<div><b>03 - El amor de Dios</b><br>El pecado pagado en la cruz del Calvario. Juan 3:16</div>
+</a>
+<a href="#" onclick="go(4);return false" class="tarjeta">
+<img src="foto3.jpg" alt="Venir a Jesús" class="foto">
+<div><b>04 - Venir a Jesús</b><br>Venid a mí todos los que estáis trabajados y cargados. Mateo 11:28</div>
+</a>
+<a href="#" onclick="go(5);return false" class="tarjeta">
+<img src="foto4.jpg" alt="Vete y no peques más" class="foto">
+<div><b>05 - Vete y no peques más</b><br>Ni yo te condeno; vete, y no peques más. Juan 8:11</div>
+</a>
+<a href="#" onclick="go(6);return false" class="tarjeta">
+<img src="foto5.jpg" alt="Ninguna condenación" class="foto">
+<div><b>06 - Ninguna condenación</b><br>Ahora pues, ninguna condenación hay para los que están en Cristo Jesús. Romanos 8:1</div>
+</a>
+<a href="#" onclick="go(7);return false" class="tarjeta">
+<img src="foto6.jpg" alt="Jesús la luz del mundo" class="foto">
+<div><b>07 - Jesús la luz del mundo</b><br>Yo soy la luz del mundo; el que me sigue, no andará en tinieblas. Juan 8:12</div>
+</a>
+<a href="#" onclick="go(8);return false" class="tarjeta">
+<img src="foto7.jpg" alt="Cristo nuestro abogado" class="foto">
+<div><b>08 - Cristo, nuestro abogado</b><br>Abogado tenemos para con el Padre, a Jesucristo el justo. 1 Juan 2:1</div>
+</a>
+<a href="#" onclick="go(9);return false" class="tarjeta">
+<img src="foto8.jpg" alt="Yo estoy a la puerta" class="foto">
+<div><b>09 - Yo estoy a la puerta y llamo</b><br>He aquí, yo estoy a la puerta y llamo. Apocalipsis 3:20</div>
+</a>
+</div>
+<div class="page" id="p2">
+<div class="letrero"><b>NO HAY JUSTO</b>Romanos 3</div>
+<h2>02 - No hay justo</h2>
+<img src="foto1.jpg" alt="La caída del hombre - Adán y Eva" class="foto">
+<p class="vers">Romanos Capítulo 3 versículos 9 al 31</p>
+<p>9 ¿Qué, pues? ¿Somos nosotros mejores que ellos? En ninguna manera; pues ya hemos acusado a judíos y a gentiles, que todos están bajo pecado.</p>
+<p>10 Como está escrito:<br>No hay justo, ni aun uno;<br>11 No hay quien entienda,<br>No hay quien busque a Dios.<br>12 Todos se desviaron, a una se hicieron inútiles;<br>No hay quien haga lo bueno, no hay ni siquiera uno.<br>13 Sepulcro abierto es su garganta;<br>Con su lengua engañan.<br>Veneno de áspides hay debajo de sus labios;<br>14 Su boca está llena de maldición y de amargura.<br>15 Sus pies se apresuran para derramar sangre;<br>16 Quebranto y desventura hay en sus caminos;<br>17 Y no conocieron camino de paz.<br>18 No hay temor de Dios delante de sus ojos.</p>
+<p>19 Pero sabemos que todo lo que la ley dice, lo dice a los que están bajo la ley, para que toda boca se cierre y todo el mundo quede bajo el juicio de Dios;</p>
+<p>20 ya que por las obras de la ley ningún ser humano será justificado delante de él; porque por medio de la ley es el conocimiento del pecado.</p>
+<p class="vers">La justicia es por medio de la fe</p>
+<p>21 Pero ahora, aparte de la ley, se ha manifestado la justicia de Dios, testificada por la ley y por los profetas;</p>
+<p>22 la justicia de Dios por medio de la fe en Jesucristo, para todos los que creen en él. Porque no hay diferencia,</p>
+<p>23 por cuanto todos pecaron, y están destituidos de la gloria de Dios,</p>
+<p>24 siendo justificados gratuitamente por su gracia, mediante la redención que es en Cristo Jesús,</p>
+<p>25 a quien Dios puso como propiciación por medio de la fe en su sangre, para manifestar su justicia, a causa de haber pasado por alto, en su paciencia, los pecados pasados,</p>
+<p>26 con la mira de manifestar en este tiempo su justicia, a fin de que él sea el justo, y el que justifica al que es de la fe de Jesús.</p>
+<p>27 ¿Dónde, pues, está la jactancia? Queda excluida. ¿Por cuál ley? ¿Por la de las obras? No, sino por la ley de la fe.</p>
+<p>28 Concluimos, pues, que el hombre es justificado por fe sin las obras de la ley.</p>
+<p>29 ¿Es Dios solamente Dios de los judíos? ¿No es también Dios de los gentiles? Ciertamente, también de los gentiles.</p>
+<p>30 Porque Dios es uno, y él justificará por la fe a los de la circuncisión, y por medio de la fe a los de la incircuncisión.</p>
+<p>31 ¿Luego por la fe invalidamos la ley? En ninguna manera, sino que confirmamos la ley.</p>
+<a class="btn" href="#" onclick="go(3);return false">Siguiente: El amor de Dios →</a>
+</div>
+<div class="page" id="p3">
+<div class="letrero"><b>EL AMOR DE DIOS</b>Juan 3:16</div>
+<h2>03 - El amor de Dios</h2>
+<img src="foto2.jpg" alt="La Cruz - El amor de Dios" class="foto">
+<p class="vers">San Juan Capítulo 3 versículos 16 al 21</p>
+<p>16 Porque de tal manera amó Dios al mundo, que ha dado a su Hijo unigénito, para que todo aquel que en él cree, no se pierda, mas tenga vida eterna.</p>
+<p>17 Porque no envió Dios a su Hijo al mundo para condenar al mundo, sino para que el mundo sea salvo por él.</p>
+<p>18 El que en él cree, no es condenado; pero el que no cree, ya ha sido condenado, porque no ha creído en el nombre del unigénito Hijo de Dios.</p>
+<p>19 Y esta es la condenación: que la luz vino al mundo, y los hombres amaron más las tinieblas que la luz, porque sus obras eran malas.</p>
+<p>20 Porque todo aquel que hace lo malo, aborrece la luz y no viene a la luz, para que sus obras no sean reprendidas.</p>
+<p>21 Mas el que practica la verdad viene a la luz, para que sea manifiesto que sus obras son hechas en Dios.</p>
+<a class="btn" href="#" onclick="go(4);return false">Siguiente: Venir a Jesús →</a>
+</div>
+<div class="page" id="p4">
+<div class="letrero"><b>VENIR A JESÚS</b>Mateo 11:28</div>
+<h2>04 - Venir a Jesús</h2>
+<img src="foto3.jpg" alt="Venid a mí - Mateo 11:28" class="foto">
+<p class="vers">San Mateo Capítulo 11 versículos 25 al 30</p>
+<p>25 En aquel tiempo, respondiendo Jesús, dijo: Te alabo, Padre, Señor del cielo y de la tierra, porque escondiste estas cosas de los sabios y de los entendidos, y las revelaste a los niños.</p>
+<p>26 Sí, Padre, porque así te agradó.</p>
+<p>27 Todas las cosas me fueron entregadas por mi Padre; y nadie conoce al Hijo, sino el Padre, ni al Padre conoce alguno, sino el Hijo, y aquel a quien el Hijo lo quiera revelar.</p>
+<p>28 Venid a mí todos los que estáis trabajados y cargados, y yo os haré descansar.</p>
+<p>29 Llevad mi yugo sobre vosotros, y aprended de mí, que soy manso y humilde de corazón; y hallaréis descanso para vuestras almas;</p>
+<p>30 porque mi yugo es fácil, y ligera mi carga.</p>
+<a class="btn" href="#" onclick="go(5);return false">Siguiente: Vete y no peques más →</a>
+</div>
+<div class="page" id="p5">
+<div class="letrero"><b>VETE Y NO PEQUES MÁS</b>Juan 8:11</div>
+<h2>05 - Vete y no peques más</h2>
+<img src="foto4.jpg" alt="Ni yo te condeno - Juan 8:11" class="foto">
+<p class="vers">San Juan Capítulo 8 versículos 1 al 11</p>
+<p>1 Y Jesús se fue al monte de los Olivos.</p>
+<p>2 Y por la mañana volvió al templo, y todo el pueblo vino a él; y sentado él, les enseñaba.</p>
+<p>3 Entonces los escribas y los fariseos le trajeron una mujer sorprendida en adulterio; y poniéndola en medio,</p>
+<p>4 le dijeron: Maestro, esta mujer ha sido sorprendida en el acto mismo de adulterio.</p>
+<p>5 Y en la ley nos mandó Moisés apedrear a tales mujeres. Tú, pues, ¿qué dices?</p>
+<p>6 Mas esto decían tentándole, para poder acusarle. Pero Jesús, inclinado hacia el suelo, escribía en tierra con el dedo.</p>
+<p>7 Y como insistieran en preguntarle, se enderezó y les dijo: El que de vosotros esté sin pecado sea el primero en arrojar la piedra contra ella.</p>
+<p>8 E inclinándose de nuevo hacia el suelo, siguió escribiendo en tierra.</p>
+<p>9 Pero ellos, al oír esto, acusados por su conciencia, salían uno a uno, comenzando desde los más viejos hasta los postreros; y quedó solo Jesús, y la mujer que estaba en medio.</p>
+<p>10 Enderezándose Jesús, y no viendo a nadie sino a la mujer, le dijo: Mujer, ¿dónde están los que te acusaban? ¿Ninguno te condenó?</p>
+<p>11 Ella dijo: Ninguno, Señor. Entonces Jesús le dijo: Ni yo te condeno; vete, y no peques más.</p>
+<a class="btn" href="#" onclick="go(6);return false">Siguiente: Ninguna condenación →</a>
+</div>
+<div class="page" id="p6">
+<div class="letrero"><b>NINGUNA CONDENACIÓN</b>Romanos 8:1</div>
+<h2>06 - Ninguna condenación</h2>
+<img src="foto5.jpg" alt="Ninguna condenación - Romanos 8:1" class="foto">
+<p class="vers">Romanos Capítulo 8 versículos 1 al 11 - Viviendo en el Espíritu</p>
+<p>1 Ahora, pues, ninguna condenación hay para los que están en Cristo Jesús, los que no andan conforme a la carne, sino conforme al Espíritu.</p>
+<p>2 Porque la ley del Espíritu de vida en Cristo Jesús me ha librado de la ley del pecado y de la muerte.</p>
+<p>3 Porque lo que era imposible para la ley, por cuanto era débil por la carne, Dios, enviando a su Hijo en semejanza de carne de pecado y a causa del pecado, condenó al pecado en la carne;</p>
+<p>4 para que la justicia de la ley se cumpliese en nosotros, que no andamos conforme a la carne, sino conforme al Espíritu.</p>
+<p>5 Porque los que son de la carne piensan en las cosas de la carne; pero los que son del Espíritu, en las cosas del Espíritu.</p>
+<p>6 Porque el ocuparse de la carne es muerte, pero el ocuparse del Espíritu es vida y paz.</p>
+<p>7 Por cuanto los designios de la carne son enemistad contra Dios; porque no se sujetan a la ley de Dios, ni tampoco pueden;</p>
+<p>8 y los que viven según la carne no pueden agradar a Dios.</p>
+<p>9 Mas vosotros no vivís según la carne, sino según el Espíritu, si es que el Espíritu de Dios mora en vosotros. Y si alguno no tiene el Espíritu de Cristo, no es de él.</p>
+<p>10 Pero si Cristo está en vosotros, el cuerpo en verdad está muerto a causa del pecado, mas el espíritu vive a causa de la justicia.</p>
+<p>11 Y si el Espíritu de aquel que levantó de los muertos a Jesús mora en vosotros, el que levantó de los muertos a Cristo Jesús vivificará también vuestros cuerpos mortales por su Espíritu que mora en vosotros.</p>
+<a class="btn" href="#" onclick="go(7);return false">Siguiente: Jesús la luz del mundo →</a>
+</div>
+<div class="page" id="p7">
+<div class="letrero"><b>JESÚS LA LUZ DEL MUNDO</b>Juan 8:12</div>
+<h2>07 - Jesús la luz del mundo</h2>
+<img src="foto6.jpg" alt="Yo soy la luz del mundo - Juan 8:12" class="foto">
+<p class="vers">San Juan Capítulo 8 versículos 12 al 20</p>
+<p>12 Otra vez Jesús les habló, diciendo: Yo soy la luz del mundo; el que me sigue, no andará en tinieblas, sino que tendrá la luz de la vida.</p>
+<p>13 Entonces los fariseos le dijeron: Tú das testimonio acerca de ti mismo; tu testimonio no es verdadero.</p>
+<p>14 Respondió Jesús y les dijo: Aunque yo doy testimonio acerca de mí mismo, mi testimonio es verdadero, porque sé de dónde he venido y a dónde voy; pero vosotros no sabéis de dónde vengo, ni a dónde voy.</p>
+<p>15 Vosotros juzgáis según la carne; yo no juzgo a nadie.</p>
+<p>16 Y si yo juzgo, mi juicio es verdadero; porque no soy yo solo, sino yo y el que me envió, el Padre.</p>
+<p>17 Y en vuestra ley está escrito que el testimonio de dos hombres es verdadero.</p>
+<p>18 Yo soy el que doy testimonio de mí mismo, y el Padre que me envió da testimonio de mí.</p>
+<p>19 Ellos le dijeron: ¿Dónde está tu Padre? Respondió Jesús: Ni a mí me conocéis, ni a mi Padre; si a mí me conocieseis, también a mi Padre conoceríais.</p>
+<p>20 Estas palabras habló Jesús en el lugar de las ofrendas, enseñando en el templo; y nadie le prendió, porque aún no había llegado su hora.</p>
+<a class="btn" href="#" onclick="go(8);return false">Siguiente: Cristo, nuestro abogado →</a>
+</div>
+<div class="page" id="p8">
+<div class="letrero"><b>CRISTO, NUESTRO ABOGADO</b>1 Juan 2:1</div>
+<h2>08 - Cristo, nuestro abogado</h2>
+<img src="foto7.jpg" alt="Abogado tenemos - 1 Juan 2:1" class="foto">
+<p class="vers">1 Juan Capítulo 2 versículos 1 al 6</p>
+<p>1 Hijitos míos, estas cosas os escribo para que no pequéis; y si alguno hubiere pecado, abogado tenemos para con el Padre, a Jesucristo el justo.</p>
+<p>2 Y él es la propiciación por nuestros pecados; y no solamente por los nuestros, sino también por los de todo el mundo.</p>
+<p>3 Y en esto sabemos que nosotros le conocemos, si guardamos sus mandamientos.</p>
+<p>4 El que dice: Yo le conozco, y no guarda sus mandamientos, el tal es mentiroso, y la verdad no está en él;</p>
+<p>5 pero el que guarda su palabra, en este verdaderamente el amor de Dios se ha perfeccionado; por esto sabemos que estamos en él.</p>
+<p>6 El que dice que permanece en él, debe andar como él anduvo.</p>
+<a class="btn" href="#" onclick="go(9);return false">Siguiente: Yo estoy a la puerta →</a>
+</div>
+<div class="page" id="p9">
+<div class="letrero"><b>HE AQUÍ, YO ESTOY A LA PUERTA Y LLAMO</b>Apocalipsis 3:20</div>
+<h2>09 - He aquí, Yo estoy a la puerta y llamo</h2>
+<img src="foto8.jpg" alt="Yo estoy a la puerta y llamo - Apocalipsis 3:20" class="foto">
+<p class="vers">Apocalipsis Capítulo 3 versículos 14 al 22 - El mensaje a Laodicea</p>
+<p>14 Y escribe al ángel de la iglesia en Laodicea: He aquí el Amén, el testigo fiel y verdadero, el principio de la creación de Dios, dice esto:</p>
+<p>15 Yo conozco tus obras, que ni eres frío ni caliente. ¡Ojalá fueses frío o caliente!</p>
+<p>16 Pero por cuanto eres tibio, y no frío ni caliente, te vomitaré de mi boca.</p>
+<p>17 Porque tú dices: Yo soy rico, y me he enriquecido, y de ninguna cosa tengo necesidad; y no sabes que tú eres un desventurado, miserable, pobre, ciego y desnudo.</p>
+<p>18 Por tanto, yo te aconsejo que de mí compres oro refinado en fuego, para que seas rico, y vestiduras blancas para vestirte, y que no se descubra la vergüenza de tu desnudez; y unge tus ojos con colirio, para que veas.</p>
+<p>19 Yo reprendo y castigo a todos los que amo; sé, pues, celoso, y arrepiéntete.</p>
+<p>20 He aquí, yo estoy a la puerta y llamo; si alguno oye mi voz y abre la puerta, entraré a él, y cenaré con él, y él conmigo.</p>
+<p>21 Al que venciere, le daré que se siente conmigo en mi trono, así como yo he vencido, y me he sentado con mi Padre en su trono.</p>
+<p>22 El que tiene oído, oiga lo que el Espíritu dice a las iglesias.</p>
+<p><b>Contacto:</b> elcaminojuan14@gmail.com<br><b>Web:</b> elcaminojuan146.lat</p>
+<a class="btn" href="#" onclick="go(10);return false">Ir al Asistente El Camino →</a>
+</div>
+<div class="page" id="p10">
+<div class="letrero"><b>ASISTENTE EL CAMINO</b>Preguntá lo que quieras de la Biblia</div>
+<h2>10 - Asistente El Camino</h2>
+<p>Chat donde podés preguntar cualquier cosa referente a la Biblia. 100% gratis, sin límite, con Groq.</p>
+<button onclick="abrirFull()" style="width:100%;padding:16px;background:#0a725a;color:#fff;border:none;border-radius:10px;font-weight:800;font-size:17px;cursor:pointer;margin:10px 0">⛶ Abrir Asistente a pantalla completa</button>
+<iframe src="https://chatbot-groq-ilimitado-simple.vercel.app" width="100%" height="600px" style="border:2px solid #0a725a;border-radius:12px;background:#fff;" allow="microphone"></iframe>
+<p style="font-size:13px;text-align:center;opacity:.8;margin-top:8px">Si no carga, tocá "Abrir a pantalla completa" o entrá directo a tu bot de Groq.</p>
+</div>
+<div class="mapa">
+<h3>🗺️ Mapa del Sitio</h3>
+<a href="#" onclick="go(1);return false"><span>➤</span> 01 - Inicio - El Camino</a>
+<a href="#" onclick="go(2);return false"><span>➤</span> 02 - No hay justo</a>
+<a href="#" onclick="go(3);return false"><span>➤</span> 03 - El amor de Dios</a>
+<a href="#" onclick="go(4);return false"><span>➤</span> 04 - Venir a Jesús</a>
+<a href="#" onclick="go(5);return false"><span>➤</span> 05 - Vete y no peques más</a>
+<a href="#" onclick="go(6);return false"><span>➤</span> 06 - Ninguna condenación</a>
+<a href="#" onclick="go(7);return false"><span>➤</span> 07 - Jesús la luz del mundo</a>
+<a href="#" onclick="go(8);return false"><span>➤</span> 08 - Cristo, nuestro abogado</a>
+<a href="#" onclick="go(9);return false"><span>➤</span> 09 - He aquí, Yo estoy a la puerta y llamo</a>
+<a href="#" onclick="go(10);return false"><span>➤</span> 10 - Asistente El Camino</a>
+</div>
+</main>
+<footer>El Camino - Juan 14:6 | RV 1909 | elcaminojuan14@gmail.com</footer>
+<div id="fullAsistente" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:#0a0f22;z-index:9999;flex-direction:column">
+<div style="background:#0a725a;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center">
+<b>💬 Asistente El Camino</b>
+<button onclick="cerrarFull()" style="background:#fff;color:#0a725a;border:none;padding:8px 14px;border-radius:20px;font-weight:800;cursor:pointer">✕ Cerrar</button>
+</div>
+<div style="flex:1;padding:0"><iframe src="https://chatbot-groq-ilimitado-simple.vercel.app" width="100%" height="100%" style="border:none;background:#fff;" allow="microphone"></iframe></div>
+</div>
+<script>
+// BORRA EL ROJO VIEJO QUE QUEDÓ GUARDADO
+localStorage.removeItem('caminoColor');
+localStorage.removeItem('caminoColorV2');
+localStorage.removeItem('caminoTheme');
+localStorage.removeItem('caminoDark');
+const titles=["01 Inicio","02 No hay justo","03 El amor de Dios","04 Venir a Jesús","05 Vete y no peques","06 Ninguna condenación","07 Luz del mundo","08 Nuestro abogado","09 A la puerta","10 Asistente"];
+const nav=document.getElementById('menu');
+titles.forEach((t,i)=>{let b=document.createElement('button');b.textContent=t;b.onclick=()=>go(i+1);b.id='b'+(i+1);nav.appendChild(b)});
+function go(n){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById('p'+n).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));document.getElementById('b'+n).classList.add('active');window.scrollTo(0,0)}
+function abrirFull(){document.getElementById('fullAsistente').style.display='flex';document.body.style.overflow='hidden'}
+function cerrarFull(){document.getElementById('fullAsistente').style.display='none';document.body.style.overflow='auto'}
+function abrirAjustes(){document.getElementById('panelAjustes').classList.add('show');document.getElementById('fondoOscuro').classList.add('show')}
+function cerrarAjustes(){document.getElementById('panelAjustes').classList.remove('show');document.getElementById('fondoOscuro').classList.remove('show')}
+// CADA THEME CON SUS PROPIOS COLORES - COMO BOLLS.LIFE
+// OSCUROS = pastel clarito / CLAROS = fuertes
+const THEMES={
+'black':{bg:'#000000',text:'#ffffff',card:'#1a1a1a',colores:['#f9d976','#e08bd6','#a4e26a','#7ab8f0','#f07a7a']},
+'noche-rosado':{bg:'#0a0f22',text:'#d8c8c0',card:'#131a35',colores:['#f9d976','#e08bd6','#a4e26a','#7ab8f0','#f07a7a']},
+'gray':{bg:'#e8e8e8',text:'#222222',card:'#f5f5f5',colores:['#b8860b','#8e24aa','#558b2f','#1565c0','#c62828']},
+'sepia':{bg:'#f5e6c8',text:'#4a3b2a',card:'#fdf0d5',colores:['#b8860b','#8e24aa','#558b2f','#1565c0','#c62828']},
+'light':{bg:'#fdf0f0',text:'#222222',card:'#ffffff',colores:['#b8860b','#8e24aa','#558b2f','#1565c0','#c62828']},
+'white':{bg:'#ffffff',text:'#222222',card:'#f9f9f9',colores:['#b8860b','#8e24aa','#558b2f','#1565c0','#c62828']}
+};
+function pintarPaleta(nombreTheme){
+  const t=THEMES[nombreTheme]||THEMES['noche-rosado'];
+  const caja=document.getElementById('paletaColores');
+  if(!caja) return;
+  caja.innerHTML='';
+  t.colores.forEach(c=>{
+    let d=document.createElement('div');
+    d.className='colorBtn';d.style.background=c;
+    d.style.width='34px';d.style.height='34px';d.style.borderRadius='10px';d.style.cursor='pointer';
+    d.onclick=()=>setColor(c,d);
+    caja.appendChild(d);
+  });
+}
+function setTheme(t){
+  const tema=THEMES[t]||THEMES['noche-rosado'];
+  document.body.classList.remove('light','sepia','noche-blanco');
+  document.body.style.setProperty('--bg',tema.bg);
+  document.body.style.setProperty('--card',tema.card);
+  document.body.style.setProperty('--text',tema.text);
+  const vp=document.getElementById('vistaPrevia');
+  if(vp){vp.style.color=tema.text;vp.style.background=tema.card;}
+  pintarPaleta(t);
+  localStorage.setItem('caminoThemeV3',t);
+  localStorage.removeItem('caminoColorV3');
+}
+let fontSize=19; let isBold=false;
+// COLOR - SOLO CAMBIA --text, NUNCA EL VERDE #0a725a
+function setColor(c,el){
+  document.body.style.setProperty('--text',c);
+  const vp=document.getElementById('vistaPrevia');
+  if(vp) vp.style.color=c;
+  document.querySelectorAll('.colorBtn').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');
+  localStorage.setItem('caminoColorV3',c);
+}
+// VOLVER AL ORIGINAL - AHORA SI FUNCIONA, BORRA TODO
+function resetColor(){
+  localStorage.removeItem('caminoColorV3');
+  localStorage.removeItem('caminoThemeV3');
+  localStorage.removeItem('caminoSizeV3');
+  const tema=THEMES['noche-rosado'];
+  document.body.classList.remove('light','sepia','noche-blanco');
+  document.body.style.setProperty('--bg',tema.bg);
+  document.body.style.setProperty('--card',tema.card);
+  document.body.style.setProperty('--text',tema.text);
+  document.body.style.fontWeight='400';
+  isBold=false;
+  fontSize=19;
+  document.documentElement.style.setProperty('--size','19px');
+  const vp=document.getElementById('vistaPrevia');
+  if(vp){vp.style.color=tema.text;vp.style.background=tema.card;}
+  pintarPaleta('noche-rosado');
+  document.querySelectorAll('.colorBtn').forEach(b=>b.classList.remove('active'));
+}
+function changeFont(d){fontSize=Math.max(13,Math.min(28,fontSize+d));document.documentElement.style.setProperty('--size',fontSize+'px');localStorage.setItem('caminoSizeV3',fontSize)}
+function toggleBold(){isBold=!isBold;document.body.style.fontWeight=isBold?'700':'400'}
+try{
+let t=localStorage.getItem('caminoThemeV3');
+if(t) setTheme(t); else pintarPaleta('noche-rosado');
+let c=localStorage.getItem('caminoColorV3');
+if(c){document.body.style.setProperty('--text',c); const vp=document.getElementById('vistaPrevia'); if(vp) vp.style.color=c;}
+let s=localStorage.getItem('caminoSizeV3'); if(s){fontSize=parseInt(s); document.documentElement.style.setProperty('--size',fontSize+'px')}
+}catch(e){}
+go(1);
+</script>
+</body>
+</html>
